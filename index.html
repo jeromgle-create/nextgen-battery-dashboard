@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>차세대 배터리 동향 및 전망 — KB경영연구소 인사이트 분석 스튜디오</title>
+  <meta name="description" content="KB금융지주 경영연구소 『차세대 배터리 동향 및 전망』(2023.08) 보고서를 바탕으로 도출한 핵심 시사점, 6대 배터리 비교, 글로벌 점유율 및 용도별 추천 스튜디오" />
+  <meta name="author" content="KB금융지주 경영연구소 (산업연구팀장 채희근) 보고서 기반 분석" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="차세대 배터리 동향 및 전망 — 인터랙티브 인사이트 대시보드" />
+  <meta property="og:description" content="원가 절감 vs 에너지 밀도 트레이드오프, 6대 배터리 기술 로드맵, 한·중·일 점유율 경쟁 및 용도별 배터리 추천" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="차세대 배터리 동향 및 전망 — KB경영연구소 분석" />
+  <meta name="twitter:description" content="6대 차세대 배터리 비교, DLE 혁신, SVOLT 로드맵 및 글로벌 시장 점유율 분석" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='16' y='20' width='28' height='24' rx='4' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M44 27h5v10h-5z' fill='url(%23g)'/%3E%3Cpath d='M29 25l-5 8h6l-2 6 7-8h-6z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border-soft: #e2e8f0;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+    }
+    html.dark {
+      --bg-page: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border-soft: #263348;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #94a3b8;
+    }
+    body {
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    html.dark .glass-header {
+      background: rgba(15, 23, 42, 0.88);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 1.125rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.09);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .hero-mesh {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 12% 18%, #b45309 0%, #0f172a 48%, #070b16 100%);
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(50px);
+      opacity: 0.34;
+      pointer-events: none;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, -14px) scale(1.12); }
+    }
+    .tab-btn { transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, #0f172a 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+    .tab-btn[aria-selected="false"] { color: var(--ink-secondary); }
+    .tab-btn[aria-selected="false"]:hover {
+      background-color: rgba(148, 163, 184, 0.16);
+      color: var(--ink-primary);
+    }
+    .fade-in { animation: fadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html.dark .text-slate-900 { color: #f8fafc; }
+    html.dark .text-slate-800 { color: #e2e8f0; }
+    html.dark .text-slate-700 { color: #cbd5e1; }
+    html.dark .text-slate-600 { color: #94a3b8; }
+    html.dark .bg-white { background-color: #111827; }
+    html.dark .bg-slate-50 { background-color: #1e293b; }
+    html.dark .bg-slate-100 { background-color: #1e293b; }
+    html.dark .border-slate-200 { border-color: #263348; }
+    html.dark .border-slate-100 { border-color: #1e293b; }
+    html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-0.5 z-50 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-400 transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-30 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-2.5 gap-2.5">
+        <div class="flex items-center justify-between gap-3 min-w-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/25">
+              <i data-lucide="battery-charging" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-600 border border-amber-500/25">
+                  KB금융지주 경영연구소
+                </span>
+                <span class="text-[11px] text-slate-500 hidden sm:inline">2023.08 · 산업연구팀장 채희근</span>
+              </div>
+              <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                차세대 배터리 동향 및 전망
+              </h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <button type="button" id="open-search-mobile" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="통합 검색">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="open-bookmarks-mobile" class="relative p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="스크랩함">
+              <i data-lucide="bookmark" class="w-4 h-4"></i>
+              <span class="bookmark-badge hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <button type="button" id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition" title="테마 전환">
+              <i data-lucide="moon" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-2">
+          <nav aria-label="분석 섹션" class="flex items-center gap-1 overflow-x-auto no-scrollbar bg-slate-100 p-1 rounded-xl shrink-0">
+            <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-tab="insights" aria-selected="true">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>핵심 시사점
+            </button>
+            <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-tab="tech" aria-selected="false">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>6대 배터리·로드맵
+            </button>
+            <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-tab="market" aria-selected="false">
+              <i data-lucide="globe-2" class="w-3.5 h-3.5"></i>글로벌 경쟁·중국 추격
+            </button>
+            <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5" data-tab="advisor" aria-selected="false">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>용도별 추천기
+            </button>
+          </nav>
+
+          <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+            <button type="button" id="open-search-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="통합 검색 (/)">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+              <span>검색</span>
+              <kbd class="px-1 py-0.5 text-[10px] rounded bg-white border border-slate-200 text-slate-500">/</kbd>
+            </button>
+            <button type="button" id="open-bookmarks-btn" class="relative px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="스크랩 브리핑함">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+              <span>스크랩</span>
+              <span class="bookmark-badge hidden px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold">0</span>
+            </button>
+            <button type="button" id="theme-toggle-btn" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="다크/라이트 모드 전환">
+              <i data-lucide="moon" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: INSIGHTS ==================== -->
+    <section id="tab-insights" class="tab-panel space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="hero-mesh rounded-2xl text-white p-6 sm:p-8 shadow-xl shadow-slate-900/10">
+        <div class="hero-orb w-56 h-56 bg-amber-500 -top-16 -right-12"></div>
+        <div class="hero-orb w-44 h-44 bg-emerald-400 -bottom-16 left-1/3" style="animation-delay: -3s;"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              KB금융지주 경영연구소 17쪽 심층 분석
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+              원가 절감과 에너지 밀도의 이원화 진화,<br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300">시장은 세분화되며 리튬과 K-배터리의 고성장이 지속된다</span>
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
+              배터리는 ‘원가 절감(나트륨·LFP)’과 ‘에너지 밀도 향상(전고체·리튬황·금속공기)’을 동시에 달성하기 어려워 용도별(초저가·중저가·중고가)로 시장이 세분화됩니다. 중국의 추격 우려보다 연평균 27% 커지는 시장 고성장 이점이 더 크다는 핵심 결론을 구조화했습니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+            <button type="button" id="jump-tech-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold shadow-lg shadow-amber-500/30 transition flex items-center justify-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>6대 배터리 비교표
+            </button>
+            <button type="button" id="jump-advisor-btn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-bold transition flex items-center justify-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4"></i>용도별 배터리 추천
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card card-hover p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">2030 글로벌 배터리 수요</span>
+            <span class="p-2 rounded-xl bg-amber-500/10 text-amber-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+          </div>
+          <p class="text-3xl font-extrabold text-slate-900 mt-2.5">
+            ~<span class="count-up" data-target="4700" data-decimals="0">4700</span><span class="text-base font-bold ml-1">GWh</span>
+          </p>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-3 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500" style="width: 90%"></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2">2022년(~700GWh) 대비 약 6배, 연평균 +27% <span class="text-slate-400">(맥킨지)</span></p>
+        </div>
+
+        <div class="card card-hover p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">EV 배터리 성장률 (’17~’22)</span>
+            <span class="p-2 rounded-xl bg-blue-500/10 text-blue-600"><i data-lucide="zap" class="w-4 h-4"></i></span>
+          </div>
+          <p class="text-3xl font-extrabold text-slate-900 mt-2.5">
+            CAGR <span class="count-up" data-target="55" data-decimals="0">55</span><span class="text-xl font-bold">%</span>
+          </p>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-3 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" style="width: 55%"></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2">59GWh(’17) → 522GWh(’22), ’23상반기 +50% <span class="text-slate-400">(SNE)</span></p>
+        </div>
+
+        <div class="card card-hover p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">EU 내 한국 배터리 점유율</span>
+            <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600"><i data-lucide="award" class="w-4 h-4"></i></span>
+          </div>
+          <p class="text-3xl font-extrabold text-slate-900 mt-2.5">
+            <span class="count-up" data-target="63.5" data-decimals="1">63.5</span><span class="text-xl font-bold">%</span>
+          </p>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-3 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" style="width: 63.5%"></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2">2022년 기준 (중국 34.0% · 일본 2.6%) <span class="text-slate-400">(무역협회)</span></p>
+        </div>
+
+        <div class="card card-hover p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">DLE 직접리튬추출 회수율</span>
+            <span class="p-2 rounded-xl bg-indigo-500/10 text-indigo-600"><i data-lucide="droplets" class="w-4 h-4"></i></span>
+          </div>
+          <p class="text-3xl font-extrabold text-slate-900 mt-2.5">
+            <span class="count-up" data-target="80" data-decimals="0">80</span>~90<span class="text-xl font-bold">%</span>
+          </p>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-3 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width: 85%"></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2">기존 증발법(수개월·40~50%) 대비 수일 이내로 단축</p>
+        </div>
+      </div>
+
+      <!-- 3 Key Strategic Insights -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">보고서 핵심 시사점 (3대 전략 인사이트)</h3>
+            <p class="text-xs text-slate-500">원문(p.2~4, p.14~16)에서 도출한 산업·투자·전략적 핵심 메시지입니다. 각 카드를 스크랩할 수 있습니다.</p>
+          </div>
+        </div>
+        <div id="insights-cards" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Market Growth Charts (Fig 7 & Fig 17) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 lg:col-span-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">글로벌 전기차용 배터리 시장 규모 추이 (그림 7)</h3>
+              <p class="text-xs text-slate-500">단위: GWh · 출처: SNE Research (보고서 p.11)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 text-xs font-bold">CAGR 55%</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-ev-growth"></canvas>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100">
+            2023년 상반기(~23.06) 누적 사용량은 <strong>304GWh</strong>로 전년 동기(203GWh) 대비 <strong>+50%</strong> 성장했습니다.
+          </p>
+        </div>
+
+        <div class="card p-5 lg:col-span-6">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">글로벌 리튬이온 배터리 수요 전망 (그림 17)</h3>
+              <p class="text-xs text-slate-500">단위: GWh (Base case) · 출처: McKinsey &amp; Company (보고서 p.17)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 text-xs font-bold">2030년 ~6배</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-mckinsey"></canvas>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100">
+            자동차 외 항공·선박·로봇·ESS 등으로 수요가 확장되며 2030년 약 <strong>4,700GWh</strong>(연평균 +27%) 도달 전망입니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Lithium Supply Innovation: Evaporation vs DLE -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">리튬 대체 불가에 따른 생산 혁신: 기존 증발법 vs 직접리튬추출(DLE)</h3>
+            <p class="text-xs text-slate-500">일반 전기차용에서는 오랜 기간 리튬 대체재를 찾기 어려워 추출 방식 혁신이 핵심 (보고서 p.3~4)</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 text-xs font-bold self-start">흡착·이온교환·용매추출·분리</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm text-slate-800">기존 염호 증발법</strong>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-xs font-bold">전통 방식</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+              <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                <span class="text-slate-500 block">소요 기간</span>
+                <strong class="text-slate-900 text-sm">수 개월</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                <span class="text-slate-500 block">리튬 회수율</span>
+                <strong class="text-slate-900 text-sm">40~50%</strong>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600">고농도 염호 등 입지 제약이 크고 생산 리드타임이 길어 급증하는 수요 대응에 한계.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm text-indigo-700">직접리튬추출 (DLE)</strong>
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">파일럿 실증 중</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+              <div class="p-2.5 rounded-lg bg-white border border-indigo-200">
+                <span class="text-slate-500 block">소요 기간</span>
+                <strong class="text-indigo-700 text-sm">수 일 이내</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-indigo-200">
+                <span class="text-slate-500 block">리튬 회수율</span>
+                <strong class="text-indigo-700 text-sm">최대 80~90%</strong>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700">저농도 리튬 지역에서도 추출 가능해 여러 지역에서 생산량 확대 기대 (단, 대규모 입지 실증 과제 잔존).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 6 BATTERY TECHS & ROADMAP ==================== -->
+    <section id="tab-tech" class="tab-panel hidden space-y-6 fade-in">
+      <!-- 6 Batteries Explorer + Side-by-Side Compare (Fig 1) -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">6대 주요·차세대 배터리 비교 분석 (그림 1)</h2>
+            <p class="text-xs text-slate-500">전략 축(원가 절감 / 현재 주력 / 에너지 밀도 향상)으로 필터링하고 최대 3종을 나란히 비교하세요 (보고서 p.4)</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-bold shrink-0">
+            <button type="button" class="bat-filter px-2.5 py-1.5 rounded-md bg-slate-900 text-white" data-axis="all">전체 (6)</button>
+            <button type="button" class="bat-filter px-2.5 py-1.5 rounded-md text-slate-600" data-axis="cost">원가 절감</button>
+            <button type="button" class="bat-filter px-2.5 py-1.5 rounded-md text-slate-600" data-axis="main">현재 주력</button>
+            <button type="button" class="bat-filter px-2.5 py-1.5 rounded-md text-slate-600" data-axis="density">밀도 향상</button>
+          </div>
+        </div>
+
+        <!-- Compare Tray -->
+        <div id="bat-compare-tray" class="hidden rounded-xl border-2 border-amber-500/35 bg-amber-500/5 p-4 space-y-3 fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-xs font-bold">나란히 비교</span>
+              <span id="bat-compare-count" class="text-xs font-semibold text-slate-700"></span>
+            </div>
+            <button type="button" id="clear-bat-compare" class="text-xs font-bold text-rose-600 hover:underline">비우기</button>
+          </div>
+          <div id="bat-compare-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div id="batteries-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Li vs Na Comparison (Fig 2) + Solid/Sulfur/Metal-Air Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 lg:col-span-6">
+          <div class="mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">리튬(Li) vs 나트륨(Na) 원소 및 EV 주행거리 비교 (그림 2)</h3>
+            <p class="text-xs text-slate-500">나트륨은 리튬 가격의 2~3%(탄산염 $150 vs $5,000/ton)이나 원자 크기가 2.4배 커 에너지 밀도 한계 명확 (p.5~6)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-3 font-bold">비교 항목</th>
+                  <th class="py-2 px-3 font-extrabold text-blue-600">리튬 (Li)</th>
+                  <th class="py-2 pl-3 font-extrabold text-amber-600">나트륨 (Na)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="py-2 pr-3 font-semibold">지구상 원소 비율</td><td class="py-2 px-3">0.005%</td><td class="py-2 pl-3 font-bold">2.6% (매우 풍부)</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">이온반경 (Å)</td><td class="py-2 px-3 font-bold">0.76 Å</td><td class="py-2 pl-3">1.02 Å (원자 크기 2.4배)</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">원자량 (g/mol)</td><td class="py-2 px-3 font-bold">6.9</td><td class="py-2 pl-3">23</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">표준 전극전위 (V)</td><td class="py-2 px-3">-3.04 V</td><td class="py-2 pl-3">-2.71 V</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">이론적 용량 (mAh/g)</td><td class="py-2 px-3 font-extrabold text-blue-600">3,829 mAh/g</td><td class="py-2 pl-3 font-bold text-rose-600">1,165 mAh/g</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">탄산염 원료 가격</td><td class="py-2 px-3">$5,000 / ton</td><td class="py-2 pl-3 font-extrabold text-emerald-600">$150 / ton</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold">중형 EV 주행거리 (동일 사양)</td><td class="py-2 px-3 font-bold">최대 500~600km (삼원계)</td><td class="py-2 pl-3">최대 250~300km 이하</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-3">출처: 오토모티브 일렉트로닉스 매거진(AEM, 파나소닉 자료 재인용) · 보고서 p.5~6</p>
+        </div>
+
+        <div class="card p-5 lg:col-span-6 flex flex-col">
+          <div class="mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">SVOLT 양극재 에너지 밀도 로드맵 (그림 16)</h3>
+            <p class="text-xs text-slate-500">단위: Wh/kg · 리튬인산철(LFP)은 삼원계(NCM·NCMX) 대비 에너지 밀도의 근본적 한계를 보임 (p.16)</p>
+          </div>
+          <div class="relative h-64 w-full flex-1">
+            <canvas id="chart-svolt"></canvas>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100">
+            LFP+Gr/SiOx가 2024년 <strong>230Wh/kg</strong> 수준인 반면, NCMX+Li-Metal 계열은 2025년 <strong>450Wh/kg</strong>, 2030년 <strong>500Wh/kg</strong>까지 진화 전망.
+          </p>
+        </div>
+      </div>
+
+      <!-- Technical Bottlenecks & Korean Players (p.7~10) -->
+      <div class="card p-5 sm:p-6">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">차세대 고밀도 배터리 기술 난제 및 국내 기업 동향 (p.7~10)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm text-slate-900">전고체 배터리</strong>
+              <span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-600 font-bold">2027~2030 양산</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">액체 전해질을 고체(황화물·산화물·폴리머)로 대체해 밀도 2배↑, 누액·화재 위험↓.</p>
+            <p class="text-slate-700"><strong>난제:</strong> 고체 격자 이동으로 이온 전도도 저하, 황화물계의 수분 반응(황화수소 가스) → 코팅·반고체(젤) 병행.</p>
+            <p class="text-blue-600 font-bold pt-1 border-t border-slate-200">국내 선두: 삼성SDI 샘플 생산 돌입, 2027년 양산 목표 (LG엔솔·SK온도 연구 중)</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm text-slate-900">리튬황 배터리</strong>
+              <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 font-bold">2030년 상용화</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">가볍고 풍부한 황(지구 17번째 원소)을 양극재로 사용해 이론상 에너지 밀도 2~5배.</p>
+            <p class="text-slate-700"><strong>난제:</strong> 충·방전 시 황 전극의 심한 팽창·수축, 다황화물 이온이 전해액에 녹아 리튬 부식을 부르는 셔틀 효과.</p>
+            <p class="text-indigo-600 font-bold pt-1 border-t border-slate-200">국내 선두: LG에너지솔루션 가장 적극적, 2027년 양산 목표 추진</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <strong class="text-sm text-slate-900">금속공기 배터리</strong>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">2030년대 이후</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">대기 중 산소를 양극 연료로 사용해 이론상 밀도 10배(500~1000%)까지 향상 가능한 꿈의 배터리.</p>
+            <p class="text-slate-700"><strong>난제:</strong> 방전 시 생성되는 고체 리튬산화물이 충전 시 원활히 분해되지 않아 효율·수명 저하.</p>
+            <p class="text-emerald-600 font-bold pt-1 border-t border-slate-200">핵심 관건: 리튬산화물 생성·분해를 돕는 촉매 개발 (현재 연구 초기 단계)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MARKET & CHINA CHASE ==================== -->
+    <section id="tab-market" class="tab-panel hidden space-y-6 fade-in">
+      <!-- Global Share Toggle: Total vs Ex-China (Fig 14 & 15) -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">글로벌 전기차용 배터리 Top 10 점유율 (그림 14 · 그림 15)</h2>
+            <p class="text-xs text-slate-500">중국 내수 시장을 포함할 때와 제외할 때 한국·중국·일본의 경쟁 구도가 크게 달라집니다 (2022년, 단위: GWh · SNE Research)</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold shrink-0">
+            <button type="button" class="mkt-scope-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white" data-scope="global">전체 글로벌 (517.9GWh)</button>
+            <button type="button" class="mkt-scope-btn px-3 py-1.5 rounded-lg text-slate-600" data-scope="exchina">중국 시장 제외 (219.3GWh)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6">
+            <div class="relative h-80 w-full">
+              <canvas id="chart-market-share"></canvas>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span>한국 (LG엔솔·SK온·삼성SDI)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>중국 (CATL·BYD 등)</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-400 inline-block"></span>일본 (Panasonic 등)</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 pr-2 font-bold">순위</th>
+                  <th class="py-2 px-2 font-bold">제조사 (국가)</th>
+                  <th class="py-2 px-2 font-bold text-right">2021</th>
+                  <th class="py-2 px-2 font-bold text-right">2022</th>
+                  <th class="py-2 px-2 font-bold text-right">성장률</th>
+                  <th class="py-2 pl-2 font-bold text-right">’22 점유율</th>
+                </tr>
+              </thead>
+              <tbody id="market-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- EU Share Trend (Fig 13) + China vs Korea Strategy -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 lg:col-span-6">
+          <div class="mb-3">
+            <h3 class="text-base font-extrabold text-slate-900">EU 내 업체국적별 배터리 점유율 추이 (그림 13)</h3>
+            <p class="text-xs text-slate-500">단위: % · 출처: 한국무역협회 (’23.06, 보고서 p.12)</p>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-eu-share"></canvas>
+          </div>
+          <p class="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-100">
+            유럽에서 일본 점유율이 36.2%(’19)→<strong>2.6%(’22)</strong>로 급락한 사이, 중국이 11.8%→<strong>34.0%</strong>로 추격 중이나 한국은 <strong>63.5%</strong>로 1위 수성.
+          </p>
+        </div>
+
+        <div class="card p-5 lg:col-span-6 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">중국의 LFP 기술 진보 vs 국내 업계의 중저가 대응 전략</h3>
+            <p class="text-xs text-slate-500 mb-3">보고서 p.13~15 종합</p>
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                <p class="font-extrabold text-rose-700">중국 공세: CTP(셀투팩) &amp; M3P 배터리</p>
+                <p class="text-slate-700 mt-1 leading-relaxed">모듈을 없애 부피·무게를 줄인 CTP와 망간·아연·알루미늄을 첨가한 CATL M3P(230Wh/kg, 700km 목표)로 삼원계(250Wh/kg) 추격. 단, 과거 홍보성 발표 대비 실제 양산 지연 사례도 많아 검증 필요.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                <p class="font-extrabold text-blue-700">완성차 채택 확대 &amp; 국내 탑재 사례</p>
+                <p class="text-slate-700 mt-1 leading-relaxed">유럽 보조금 축소로 테슬라·폭스바겐·포드·BMW·스텔란티스가 LFP 채택 확대. 국내에서도 KG모빌리티 토레스 EVX(BYD LFP), 현대기아 레이 EV(CATL LFP) 출시.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <p class="font-extrabold text-emerald-700">K-배터리 대응: 2025년 세분화 라인업 &amp; 양산 노하우</p>
+                <p class="text-slate-700 mt-1 leading-relaxed">2025년부터 LFP, 리튬망간인산철(LMFP), 미드니켈-망간리치, 코발트프리 등을 순차 출시. 한·중·일 3국 외 후발주자 추격이 어려워 기존 양산 빅데이터 강점이 차세대 전지에서도 유리.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: USE-CASE ADVISOR ==================== -->
+    <section id="tab-advisor" class="tab-panel hidden space-y-6 fade-in">
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 border border-amber-500/25 mb-1">
+              보고서 시장 세분화 프레임워크 기반
+            </span>
+            <h2 class="text-lg font-extrabold text-slate-900">목적·용도별 최적 차세대 배터리 추천기</h2>
+            <p class="text-xs text-slate-500">적용 분야, 주행거리·성능 요구, 가격·저온 환경 조건을 선택하면 보고서 근거에 맞는 배터리와 전략 시사점을 제시합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 rounded-xl p-5 border border-slate-200">
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-2">1. 목표 애플리케이션 (시장 세분화)</label>
+              <div class="space-y-1.5 text-xs">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-app" value="micro" class="text-amber-600" />
+                  <span><strong>초저가 경차 · 이륜차 · ESS</strong> (에너지저장장치)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-app" value="entry-ev" class="text-amber-600" />
+                  <span><strong>중저가 보급형 전기차</strong> (가성비 중시 승용)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-app" value="mid-high-ev" class="text-amber-600" checked />
+                  <span><strong>중고가 일반·장거리 승용 전기차</strong> (500km+)</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-app" value="next-mob" class="text-amber-600" />
+                  <span><strong>차세대 모빌리티 · 항공 · 선박 · 로봇</strong> (2027~2030+)</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-2">2. 핵심 우선순위</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-prio" value="cost" class="text-amber-600" />
+                  <span><strong>원가 절감</strong> 우선</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="adv-prio" value="density" class="text-amber-600" checked />
+                  <span><strong>밀도·주행거리</strong> 우선</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-slate-800 mb-2">3. 주요 운용 환경 제약</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adv-cold" class="rounded text-amber-600" checked />
+                  <span>겨울철 저온 성능 중요</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adv-fire" class="rounded text-amber-600" checked />
+                  <span>화재·폭발 안전성 중시</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="adv-result" class="lg:col-span-7 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-10 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <div>
+        <strong class="text-slate-700">출처:</strong> KB금융지주 경영연구소, 『차세대 배터리 동향 및 전망』 (2023.08, 산업연구팀장 채희근).
+      </div>
+      <div>
+        인용 원천 자료: SNE Research, McKinsey &amp; Company, 한국무역협회, 삼성증권(SVOLT), NEDO, AEM(파나소닉)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-16 px-4">
+    <div class="card w-full max-w-2xl overflow-hidden shadow-2xl fade-in">
+      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-slate-200">
+        <i data-lucide="search" class="w-4 h-4 text-amber-600"></i>
+        <input type="text" id="global-search-input" placeholder="보고서 키워드 검색 (예: 전고체, 나트륨, DLE, CATL, 삼성SDI, 4700...)" class="flex-1 text-sm bg-transparent text-slate-900 focus:outline-none" />
+        <button type="button" id="close-search-btn" class="px-2 py-1 text-xs font-bold rounded bg-slate-100 text-slate-600 hover:bg-slate-200">ESC</button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto divide-y divide-slate-100 p-2"></div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Drawer -->
+  <div id="bookmarks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col border-l border-slate-200 fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">인사이트 스크랩함</h3>
+          <p class="text-xs text-slate-500">핵심 시사점과 배터리 스펙을 모아 복사할 수 있습니다</p>
+        </div>
+        <button type="button" id="close-bookmarks-btn" class="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="bookmarks-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t border-slate-200 flex items-center gap-2">
+        <button type="button" id="copy-bookmarks-btn" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>스크랩 요약 복사
+        </button>
+        <button type="button" id="clear-bookmarks-btn" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">비우기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">완료되었습니다.</span>
+  </div>
+
+  <script>
+    // ===================== VERIFIED REPORT DATA =====================
+    const INSIGHTS = [
+      {
+        id: 'dual-track',
+        badge: '시사점 1 · 기술 이원화',
+        title: '‘원가 절감’과 ‘에너지 밀도’의 동시 달성 불가 → 용도별 세분화 동반 성장',
+        body: '희귀금속 비중을 낮추면(나트륨·LFP) 밀도가 떨어지고, 밀도를 높이면(전고체·리튬황) 원가와 난제가 커집니다. 따라서 초저가(나트륨)·중저가(LFP)·중고가(삼원계·전고체) 시장으로 세분화되며 동반 성장할 전망입니다.'
+      },
+      {
+        id: 'lithium-dle',
+        badge: '시사점 2 · 소재·공급망',
+        title: '일반 전기차의 리튬 대체 불가 → 직접리튬추출(DLE)이 핵심 해법',
+        body: '나트륨은 원자 크기가 리튬의 2.4배로 에너지 밀도(40~50%)와 주행거리(250~300km) 한계가 뚜렷해 초저가·ESS에 국한됩니다. 리튬 지배력이 장기 지속됨에 따라 회수율 80~90%의 DLE 생산 혁신이 주목받고 있습니다.'
+      },
+      {
+        id: 'china-vs-korea',
+        badge: '시사점 3 · 경쟁 구도',
+        title: '중국 추격 우려보다 시장 고성장 이점(+27%/년)이 더 큼',
+        body: '유럽 보조금 축소로 LFP 점유율이 늘고 있으나, 2030년 배터리 수요가 약 6배(~4,700GWh)로 커지며 한·중·일 3국 과점 양산 구도가 유지됩니다. 국내 업체도 2025년 LFP·LMFP·미드니켈 출시로 중저가 시장에 대응합니다.'
+      }
+    ];
+
+    const BATTERIES = [
+      {
+        id: 'na', name: '나트륨이온 배터리', axis: 'cost', axisLabel: '원가 절감',
+        density: '40~50%', cost: '40~50% 추정', cathode: '나트륨', anode: '흑연·실리콘계(하드카본)',
+        electrolyte: '액체', separator: '필름', stage: '’23.2 최초 차량 테스트(중국)', launch: '2023년 말',
+        pros: '풍부한 나트륨(원가 저렴), 저온 성능 저하 적음, 긴 수명',
+        cons: '에너지 밀도 낮아 일반 자동차 불가(초저가·이륜차·ESS 국한)',
+        leaders: '중국 (한·일은 주목하지 않음)'
+      },
+      {
+        id: 'lfp', name: '리튬인산철 (LFP)', axis: 'main', axisLabel: '현재 주력',
+        density: '70~80%', cost: '70~80%', cathode: '리튬-인산철', anode: '흑연·실리콘계',
+        electrolyte: '액체', separator: '필름', stage: '양산 중', launch: '양산 중 (한국 ’25년)',
+        pros: '철 사용으로 원가 저렴, 이론적으로 삼원계보다 안정적',
+        cons: '높은 리튬 가격, 저온 성능 저하 심화(중위도 한계)',
+        leaders: '중국 (한국 2025년 양산 계획)'
+      },
+      {
+        id: 'ncm', name: '삼원계 (NCM, NCA)', axis: 'main', axisLabel: '현재 주력',
+        density: '100% (기준)', cost: '100% (기준)', cathode: '리튬-니켈-코발트-망간', anode: '흑연·실리콘계',
+        electrolyte: '액체', separator: '필름', stage: '양산 중', launch: '양산 중',
+        pros: '상용 제품 중 에너지 밀도 최고(500~600km), 높은 기술 성숙도',
+        cons: '높은 리튬·니켈·코발트 가격, 불안정성으로 인한 화재 위험',
+        leaders: '한국, 일본 (중국이 점유율 추격 중)'
+      },
+      {
+        id: 'ssb', name: '전고체 배터리', axis: 'density', axisLabel: '밀도 향상',
+        density: '이론상 200% 이상', cost: '초기 높은 원가 부담', cathode: '리튬-니켈-코발트-망간', anode: '흑연·실리콘계·리튬',
+        electrolyte: '고체', separator: '필요 없음', stage: '연구개발 중 (샘플 생산)', launch: '2027~2030년',
+        pros: '밀도 2배↑, 폭발·화재 위험 감소, 충전 시간 단축, 저온 성능 개선',
+        cons: '고체 전해질 저항성, 입자 비균일성, 높은 양산 기술 난도',
+        leaders: '일본, 한국(삼성SDI ’27년 목표), 미국, 유럽, 중국'
+      },
+      {
+        id: 'lis', name: '리튬황 배터리', axis: 'density', axisLabel: '밀도 향상',
+        density: '이론상 200~500%', cost: '초기 높은 원가 부담', cathode: '황화합물', anode: '리튬',
+        electrolyte: '액체 또는 고체', separator: '필름 또는 필요없음', stage: '연구개발 중', launch: '2030년 (LG엔솔 ’27 목표)',
+        pros: '풍부하고 친환경적인 황 사용(원가 저렴), 높은 에너지 밀도',
+        cons: '황 전극 부피 변화·셔틀 효과, 대안 재료 모색 어려움',
+        leaders: '한국(LG엔솔 ’27년 목표), 일본, 미국, 유럽, 중국'
+      },
+      {
+        id: 'metal-air', name: '금속공기 배터리', axis: 'density', axisLabel: '밀도 향상',
+        density: '이론상 500~1000%', cost: '연구 초기 단계', cathode: '공기 (Air)', anode: '금속 (Li, Zn, Mg 등)',
+        electrolyte: '액체 또는 고체', separator: '필름 또는 필요없음', stage: '연구개발 중', launch: '2030년대',
+        pros: '대기 중 산소 활용으로 부피·질량 감소, 에너지 밀도 극대화',
+        cons: '고체 리튬산화물 분해 난제로 충전·수명 저하 (촉매 개발 관건)',
+        leaders: '연구 초기 단계'
+      }
+    ];
+
+    const MARKET_GLOBAL = [
+      { rank: 1, name: 'CATL', country: '중국', v21: 99.5, v22: 191.6, growth: 92.5, s22: 37.0 },
+      { rank: 2, name: 'LG에너지솔루션', country: '한국', v21: 59.4, v22: 70.4, growth: 18.5, s22: 13.6 },
+      { rank: 3, name: 'BYD', country: '중국', v21: 26.4, v22: 70.4, growth: 167.1, s22: 13.6 },
+      { rank: 4, name: 'Panasonic', country: '일본', v21: 36.3, v22: 38.0, growth: 4.6, s22: 7.3 },
+      { rank: 5, name: 'SK On', country: '한국', v21: 17.3, v22: 27.8, growth: 61.1, s22: 5.4 },
+      { rank: 6, name: '삼성SDI', country: '한국', v21: 14.5, v22: 24.3, growth: 68.5, s22: 4.7 },
+      { rank: 7, name: 'CALB', country: '중국', v21: 8.0, v22: 20.0, growth: 151.6, s22: 3.9 },
+      { rank: 8, name: 'Guoxuan', country: '중국', v21: 6.7, v22: 14.1, growth: 112.2, s22: 2.7 },
+      { rank: 9, name: 'Sunwoda', country: '중국', v21: 2.6, v22: 9.2, growth: 253.2, s22: 1.8 },
+      { rank: 10, name: 'Farasis', country: '중국', v21: 2.4, v22: 7.4, growth: 215.1, s22: 1.4 }
+    ];
+
+    const MARKET_EX_CHINA = [
+      { rank: 1, name: 'LG에너지솔루션', country: '한국', v21: 53.1, v22: 65.2, growth: 22.9, s22: 29.7 },
+      { rank: 2, name: 'CATL', country: '중국', v21: 21.1, v22: 48.8, growth: 131.0, s22: 22.3 },
+      { rank: 3, name: 'Panasonic', country: '일본', v21: 35.7, v22: 37.5, growth: 5.1, s22: 17.1 },
+      { rank: 4, name: 'SK On', country: '한국', v21: 16.8, v22: 27.8, growth: 65.2, s22: 12.7 },
+      { rank: 5, name: '삼성SDI', country: '한국', v21: 14.1, v22: 24.0, growth: 70.1, s22: 11.0 },
+      { rank: 6, name: 'AESC', country: '일본', v21: 4.4, v22: 4.3, growth: -1.1, s22: 2.0 },
+      { rank: 7, name: 'Farasis', country: '중국', v21: 0.1, v22: 2.1, growth: 1794.4, s22: 0.9 },
+      { rank: 8, name: 'PEVE', country: '일본', v21: 2.1, v22: 2.0, growth: -5.9, s22: 0.9 },
+      { rank: 9, name: 'Sunwoda', country: '중국', v21: 0.9, v22: 1.5, growth: 74.5, s22: 0.7 },
+      { rank: 10, name: 'BYD', country: '중국', v21: 0.6, v22: 1.4, growth: 114.4, s22: 0.6 }
+    ];
+
+    // ===================== STATE =====================
+    const charts = {};
+    let currentTab = 'insights';
+    let currentAxis = 'all';
+    let currentMarketScope = 'global';
+    let batCompareIds = ['lfp', 'ncm', 'ssb'];
+    let bookmarks = [];
+    let toastTimer = null;
+
+    try {
+      const saved = localStorage.getItem('kb_battery_bookmarks');
+      if (saved) bookmarks = JSON.parse(saved);
+    } catch (e) { bookmarks = []; }
+
+    function saveBookmarks() {
+      try { localStorage.setItem('kb_battery_bookmarks', JSON.stringify(bookmarks)); } catch (e) {}
+      updateBookmarkBadges();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('클립보드에 복사되었습니다.')).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('클립보드에 복사되었습니다.'); } catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+
+    function isDark() { return document.documentElement.classList.contains('dark'); }
+    function chartColors() {
+      return { text: isDark() ? '#cbd5e1' : '#334155', grid: isDark() ? '#1e293b' : '#f1f5f9' };
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.setAttribute('aria-selected', btn.dataset.tab === tabId ? 'true' : 'false'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== 'tab-' + tabId));
+      initTabCharts(tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const dark = isDark();
+      document.querySelectorAll('#theme-toggle-btn i, #theme-toggle-mobile i').forEach(ic => ic.setAttribute('data-lucide', dark ? 'sun' : 'moon'));
+      if (window.lucide) lucide.createIcons();
+      Object.values(charts).forEach(ch => { if (ch) ch.destroy(); });
+      Object.keys(charts).forEach(k => delete charts[k]);
+      initTabCharts(currentTab);
+      showToast(dark ? '다크 모드로 전환되었습니다.' : '라이트 모드로 전환되었습니다.');
+    }
+
+    function initTabCharts(tabId) {
+      if (tabId === 'insights') { renderEvGrowthChart(); renderMckinseyChart(); }
+      else if (tabId === 'tech') { renderSvoltChart(); }
+      else if (tabId === 'market') { renderMarketShareChart(); renderEuShareChart(); }
+    }
+
+    function runCountUps() {
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / 700);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ===================== CHARTS =====================
+    function renderEvGrowthChart() {
+      const ctx = document.getElementById('chart-ev-growth');
+      if (!ctx) return;
+      const cc = chartColors();
+      if (charts.ev) charts.ev.destroy();
+      charts.ev = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['2017', '2018', '2019', '2020', '2021', '2022', '~23.06 (상반기)'],
+          datasets: [{
+            label: '배터리 사용량 (GWh)',
+            data: [59, 100, 118, 147, 303, 522, 304],
+            backgroundColor: ['#94a3b8', '#94a3b8', '#94a3b8', '#64748b', '#3b82f6', '#2563eb', '#f59e0b'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: cc.text, font: { size: 11 } } },
+            y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + ' GWh' } }
+          }
+        }
+      });
+    }
+
+    function renderMckinseyChart() {
+      const ctx = document.getElementById('chart-mckinsey');
+      if (!ctx) return;
+      const cc = chartColors();
+      if (charts.mk) charts.mk.destroy();
+      charts.mk = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['2022년', '2025년 (전망)', '2030년 (전망)'],
+          datasets: [{
+            label: '글로벌 리튬이온 배터리 수요 (GWh)',
+            data: [700, 1700, 4700],
+            backgroundColor: ['#64748b', '#3b82f6', '#f59e0b'],
+            borderRadius: 8,
+            barThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: cc.text, font: { weight: '700', size: 12 } } },
+            y: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v.toLocaleString() + ' GWh' } }
+          }
+        }
+      });
+    }
+
+    function renderSvoltChart() {
+      const ctx = document.getElementById('chart-svolt');
+      if (!ctx) return;
+      const cc = chartColors();
+      if (charts.svolt) charts.svolt.destroy();
+      charts.svolt = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2030'],
+          datasets: [
+            { label: 'NCMX (+Li-Metal)', data: [225, 260, 275, 350, 400, 450, 500], borderColor: '#2563eb', backgroundColor: '#2563eb', borderWidth: 3, tension: 0.25, pointRadius: 4 },
+            { label: 'NCM (+SiO-CNT)', data: [250, 260, 280, null, null, 300, null], spanGaps: true, borderColor: '#10b981', backgroundColor: '#10b981', borderWidth: 2.5, tension: 0.2, pointRadius: 4 },
+            { label: 'LFP (+Gr/SiOx)', data: [null, 170, 200, null, 230, null, null], spanGaps: true, borderColor: '#f59e0b', backgroundColor: '#f59e0b', borderWidth: 2.5, tension: 0.2, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: cc.text, boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: cc.text } },
+            y: { min: 140, max: 540, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + ' Wh/kg' } }
+          }
+        }
+      });
+    }
+
+    function renderMarketShareChart() {
+      const ctx = document.getElementById('chart-market-share');
+      if (!ctx) return;
+      const cc = chartColors();
+      const rows = currentMarketScope === 'global' ? MARKET_GLOBAL : MARKET_EX_CHINA;
+      const colorByCountry = (c) => c === '한국' ? '#2563eb' : (c === '중국' ? '#f43f5e' : '#94a3b8');
+
+      if (charts.mkt) charts.mkt.destroy();
+      charts.mkt = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rows.map(r => r.name),
+          datasets: [{
+            label: '2022 점유율 (%)',
+            data: rows.map(r => r.s22),
+            backgroundColor: rows.map(r => colorByCountry(r.country)),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => ` 점유율 ${c.raw}% (${rows[c.dataIndex].v22}GWh)` } }
+          },
+          scales: {
+            x: { grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } },
+            y: { grid: { display: false }, ticks: { color: cc.text, font: { size: 11, weight: '600' } } }
+          }
+        }
+      });
+
+      document.getElementById('market-table-body').innerHTML = rows.map(r => {
+        const badge = r.country === '한국' ? 'bg-blue-500/15 text-blue-600' : (r.country === '중국' ? 'bg-rose-500/15 text-rose-600' : 'bg-slate-200 text-slate-700');
+        return `
+          <tr class="${r.country === '한국' ? 'bg-blue-500/5 font-bold' : ''}">
+            <td class="py-2 pr-2 text-slate-500">${r.rank}</td>
+            <td class="py-2 px-2 text-slate-900">${r.name} <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badge}">${r.country}</span></td>
+            <td class="py-2 px-2 text-right text-slate-600">${r.v21}</td>
+            <td class="py-2 px-2 text-right text-slate-900 font-semibold">${r.v22}</td>
+            <td class="py-2 px-2 text-right ${r.growth >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${r.growth >= 0 ? '+' : ''}${r.growth}%</td>
+            <td class="py-2 pl-2 text-right font-extrabold text-slate-900">${r.s22}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderEuShareChart() {
+      const ctx = document.getElementById('chart-eu-share');
+      if (!ctx) return;
+      const cc = chartColors();
+      if (charts.eu) charts.eu.destroy();
+      charts.eu = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2018', '2019', '2020', '2021', '2022'],
+          datasets: [
+            { label: '한국 (%)', data: [53.7, 51.9, 68.2, 70.6, 63.5], borderColor: '#2563eb', backgroundColor: '#2563eb', borderWidth: 3, tension: 0.25, pointRadius: 4 },
+            { label: '중국 (%)', data: [19.6, 11.8, 16.8, 22.6, 34.0], borderColor: '#f43f5e', backgroundColor: '#f43f5e', borderWidth: 3, tension: 0.25, pointRadius: 4 },
+            { label: '일본 (%)', data: [26.5, 36.2, 14.9, 6.7, 2.6], borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderWidth: 2.5, tension: 0.25, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: cc.text, boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: cc.text } },
+            y: { max: 80, grid: { color: cc.grid }, ticks: { color: cc.text, callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    // ===================== RENDER SECTIONS =====================
+    function renderInsights() {
+      const wrap = document.getElementById('insights-cards');
+      wrap.innerHTML = INSIGHTS.map(item => {
+        const saved = bookmarks.some(b => b.id === 'ins-' + item.id);
+        return `
+          <div class="card-hover p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 text-xs font-extrabold">${item.badge}</span>
+                <button type="button" data-ins="${item.id}" class="ins-bm-btn px-2 py-0.5 rounded-md text-[11px] font-bold border transition ${
+                  saved ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'
+                }">${saved ? '스크랩됨 ✓' : '+ 스크랩'}</button>
+              </div>
+              <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${item.title}</h4>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.body}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('.ins-bm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = INSIGHTS.find(x => x.id === btn.dataset.ins);
+          if (!item) return;
+          toggleBookmark({ id: 'ins-' + item.id, tag: item.badge, title: item.title, summary: item.body });
+          renderInsights();
+        });
+      });
+    }
+
+    function renderBatCompareTray() {
+      const tray = document.getElementById('bat-compare-tray');
+      if (!batCompareIds.length) { tray.classList.add('hidden'); return; }
+      tray.classList.remove('hidden');
+      document.getElementById('bat-compare-count').textContent = `${batCompareIds.length}종 선택됨 (최대 3종)`;
+      const items = batCompareIds.map(id => BATTERIES.find(b => b.id === id)).filter(Boolean);
+      document.getElementById('bat-compare-grid').innerHTML = items.map(b => `
+        <div class="rounded-xl bg-white border border-slate-200 p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <strong class="text-sm text-slate-900">${b.name}</strong>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 font-bold">${b.axisLabel}</span>
+          </div>
+          <p><strong>밀도:</strong> ${b.density} · <strong>원가:</strong> ${b.cost}</p>
+          <p><strong>전해질/분리막:</strong> ${b.electrolyte} / ${b.separator}</p>
+          <p><strong>양산 예상:</strong> ${b.launch}</p>
+          <p class="text-emerald-700"><strong>장점:</strong> ${b.pros}</p>
+          <p class="text-rose-600"><strong>단점:</strong> ${b.cons}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderBatteries() {
+      const grid = document.getElementById('batteries-grid');
+      const filtered = BATTERIES.filter(b => currentAxis === 'all' || b.axis === currentAxis);
+      const axisStyle = {
+        cost: 'bg-amber-500/15 text-amber-700',
+        main: 'bg-blue-500/15 text-blue-600',
+        density: 'bg-emerald-500/15 text-emerald-700'
+      };
+
+      grid.innerHTML = filtered.map(b => {
+        const inCmp = batCompareIds.includes(b.id);
+        return `
+          <div class="card-hover rounded-xl border ${inCmp ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-slate-200'} bg-white p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">${b.name}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${axisStyle[b.axis]}">${b.axisLabel}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
+                <div><span class="text-slate-500 block">밀도(삼원계 대비)</span><strong class="text-slate-900">${b.density}</strong></div>
+                <div><span class="text-slate-500 block">양산 예상</span><strong class="text-slate-900">${b.launch}</strong></div>
+              </div>
+              <p class="text-xs text-slate-700"><strong class="text-emerald-600">장점:</strong> ${b.pros}</p>
+              <p class="text-xs text-slate-600"><strong class="text-rose-600">한계:</strong> ${b.cons}</p>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-500 truncate"><strong>추진:</strong> ${b.leaders}</span>
+              <button type="button" data-bat="${b.id}" class="bat-cmp-btn px-2.5 py-1 rounded-lg font-bold border transition shrink-0 ${
+                inCmp ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
+              }">${inCmp ? '비교 중 ✓' : '+ 비교'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.bat-cmp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.bat;
+          if (batCompareIds.includes(id)) batCompareIds = batCompareIds.filter(x => x !== id);
+          else {
+            if (batCompareIds.length >= 3) { showToast('최대 3종까지 나란히 비교할 수 있습니다.'); return; }
+            batCompareIds.push(id);
+          }
+          renderBatCompareTray();
+          renderBatteries();
+        });
+      });
+    }
+
+    // ===================== USE-CASE ADVISOR =====================
+    function updateAdvisor() {
+      const app = document.querySelector('input[name="adv-app"]:checked')?.value || 'mid-high-ev';
+      const prio = document.querySelector('input[name="adv-prio"]:checked')?.value || 'density';
+      const cold = document.getElementById('adv-cold').checked;
+      const fire = document.getElementById('adv-fire').checked;
+
+      let rec = '', badge = '', timing = '', rationale = '', caveat = '';
+      if (app === 'micro') {
+        rec = '나트륨이온 배터리 (및 저가 LFP)';
+        badge = 'bg-amber-500/15 text-amber-700';
+        timing = '2023년 말 양산 시작 (CATL · BYD 등 중국 주도)';
+        rationale = '주행거리 요구가 짧은 초저가 경차·이륜차·ESS 분야에서는 리튬 대비 원가가 40~50% 저렴하고 저온 성능 저하가 적은 나트륨이온 배터리가 가장 적합합니다.';
+        caveat = '원자 크기가 커 에너지 밀도가 삼원계의 40~50% 수준이므로 일반 승용 전기차 확장에는 한계가 있습니다.';
+      } else if (app === 'entry-ev' || (app === 'mid-high-ev' && prio === 'cost')) {
+        rec = '리튬인산철(LFP) · 중저가 삼원계(미드니켈/LMFP)';
+        badge = 'bg-blue-500/15 text-blue-600';
+        timing = '현재 양산 중 (국내 업체 2025년 본격 출시)';
+        rationale = '보조금 축소와 가성비 수요 확대로 테슬라·폭스바겐·국내 경형/보급형 EV까지 LFP 및 미드니켈·코발트프리 배터리가 빠르게 확산되고 있습니다.';
+        caveat = cold ? '주의: LFP는 중위도 겨울철 저온 성능 저하가 심화되므로 저온 환경에서는 미드니켈 삼원계나 열관리 보완이 유리합니다.' : 'M3P·CTP 공정 진보로 에너지 밀도 격차를 줄이고 있으나 실제 양산 검증이 필요합니다.';
+      } else if (app === 'mid-high-ev') {
+        rec = '고밀도 삼원계 (NCM, NCA) → 향후 전고체 전환';
+        badge = 'bg-emerald-500/15 text-emerald-700';
+        timing = '현재 주력 양산 (500~600km 주행)';
+        rationale = '상용 배터리 중 에너지 밀도가 가장 높아 장거리 일반 승용차의 주력입니다. 나트륨·LFP가 화학적 한계로 대체하기 어려워 리튬 기반 삼원계 수요가 견고합니다.';
+        caveat = fire ? '희귀금속 원가 부담과 액체 전해질 화재 위험 완화를 위해 반고체 전해질 및 2027~2030년 전고체 전환이 핵심 과제입니다.' : '니켈 함량 고도화(NCMX 등)로 2025~2030년 밀도가 지속 상승할 전망입니다.';
+      } else {
+        rec = '전고체 배터리 · 리튬황 배터리 (장기: 금속공기)';
+        badge = 'bg-indigo-500/15 text-indigo-600';
+        timing = '2027~2030년 이후 본격 상용화 예상';
+        rationale = '항공·선박·로봇·자율주행 등 대용량·고밀도·초경량이 필수적인 차세대 모빌리티에서는 이론상 밀도 2배(전고체)~5배(리튬황) 향상이 핵심입니다.';
+        caveat = '고체 전해질 저항·내수분성(전고체) 및 셔틀 효과(리튬황) 해결이 필요하며, 국내에서는 삼성SDI(전고체)·LG엔솔(리튬황)이 2027년 양산을 목표로 개발 중입니다.';
+      }
+
+      document.getElementById('adv-result').innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badge}">${timing}</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">${rec}</h3>
+            </div>
+            <button type="button" id="copy-adv-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-700 text-xs font-bold transition flex items-center gap-1">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>추천 결과 복사
+            </button>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">${rationale}</p>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-slate-900 block mb-1">보고서 기반 핵심 유의점</strong>
+            ${caveat}
+          </div>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('copy-adv-btn').addEventListener('click', () => {
+        copyTextSafe(`[KB경영연구소 보고서 기반 배터리 추천]\n- 추천 배터리: ${rec}\n- 상용화 시점: ${timing}\n- 근거: ${rationale}\n- 유의점: ${caveat}`);
+      });
+    }
+
+    // ===================== BOOKMARKS & SEARCH =====================
+    function updateBookmarkBadges() {
+      document.querySelectorAll('.bookmark-badge').forEach(el => {
+        el.textContent = bookmarks.length;
+        el.classList.toggle('hidden', bookmarks.length === 0);
+      });
+    }
+
+    function toggleBookmark(item) {
+      const exists = bookmarks.some(b => b.id === item.id);
+      if (exists) { bookmarks = bookmarks.filter(b => b.id !== item.id); showToast('스크랩에서 제거되었습니다.'); }
+      else { bookmarks.push(item); showToast('인사이트 스크랩함에 저장되었습니다.'); }
+      saveBookmarks();
+      renderBookmarksList();
+    }
+
+    function renderBookmarksList() {
+      const list = document.getElementById('bookmarks-list');
+      if (!bookmarks.length) {
+        list.innerHTML = `<div class="text-center py-12 text-xs text-slate-400">저장된 스크랩이 없습니다.<br/>핵심 시사점 카드에서 + 스크랩을 눌러보세요.</div>`;
+        return;
+      }
+      list.innerHTML = bookmarks.map(b => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 text-[10px] font-extrabold">${b.tag}</span>
+            <button type="button" data-rm="${b.id}" class="rm-bm-btn text-[11px] text-rose-500 hover:underline font-bold">삭제</button>
+          </div>
+          <p class="text-xs font-extrabold text-slate-900">${b.title}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${b.summary}</p>
+        </div>
+      `).join('');
+      list.querySelectorAll('.rm-bm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bookmarks = bookmarks.filter(b => b.id !== btn.dataset.rm);
+          saveBookmarks(); renderBookmarksList(); renderInsights();
+        });
+      });
+    }
+
+    const SEARCH_INDEX = [
+      ...INSIGHTS.map(i => ({ tab: 'insights', tag: i.badge, title: i.title, text: i.body })),
+      ...BATTERIES.map(b => ({ tab: 'tech', tag: `배터리 · ${b.axisLabel}`, title: `${b.name} (${b.density})`, text: `${b.pros} ${b.cons} ${b.leaders}` })),
+      ...MARKET_GLOBAL.map(m => ({ tab: 'market', tag: `글로벌 ${m.rank}위 (${m.country})`, title: `${m.name} — ’22 점유율 ${m.s22}%`, text: `2021 ${m.v21}GWh -> 2022 ${m.v22}GWh (+${m.growth}%)` }))
+    ];
+
+    function renderGlobalSearch(q = '') {
+      const s = q.trim().toLowerCase();
+      const hits = s ? SEARCH_INDEX.filter(i => (i.tag + ' ' + i.title + ' ' + i.text).toLowerCase().includes(s)).slice(0, 10) : SEARCH_INDEX.slice(0, 8);
+      const wrap = document.getElementById('global-search-results');
+      if (!hits.length) { wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">‘${q}’에 해당하는 내용이 없습니다.</div>`; return; }
+      wrap.innerHTML = hits.map(m => `
+        <button type="button" data-go-tab="${m.tab}" class="search-hit w-full text-left p-3 rounded-lg hover:bg-slate-50 transition flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-extrabold text-amber-600">${m.tag}</span>
+            <p class="text-xs font-extrabold text-slate-900 truncate">${m.title}</p>
+            <p class="text-[11px] text-slate-500 truncate mt-0.5">${m.text}</p>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 shrink-0 mt-1">이동 →</span>
+        </button>
+      `).join('');
+      wrap.querySelectorAll('.search-hit').forEach(btn => btn.addEventListener('click', () => {
+        document.getElementById('search-modal').classList.add('hidden');
+        switchTab(btn.dataset.goTab);
+      }));
+    }
+
+    // ===================== INIT =====================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        document.getElementById('scroll-progress').style.width = (max > 0 ? (window.scrollY / max) * 100 : 0).toFixed(1) + '%';
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('jump-tech-btn').addEventListener('click', () => switchTab('tech'));
+      document.getElementById('jump-advisor-btn').addEventListener('click', () => switchTab('advisor'));
+      document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+      document.querySelectorAll('.bat-filter').forEach(btn => btn.addEventListener('click', () => {
+        currentAxis = btn.dataset.axis;
+        document.querySelectorAll('.bat-filter').forEach(b => {
+          b.className = 'bat-filter px-2.5 py-1.5 rounded-md ' + (b === btn ? 'bg-slate-900 text-white' : 'text-slate-600');
+        });
+        renderBatteries();
+      }));
+      document.getElementById('clear-bat-compare').addEventListener('click', () => {
+        batCompareIds = []; renderBatCompareTray(); renderBatteries();
+      });
+
+      document.querySelectorAll('.mkt-scope-btn').forEach(btn => btn.addEventListener('click', () => {
+        currentMarketScope = btn.dataset.scope;
+        document.querySelectorAll('.mkt-scope-btn').forEach(b => {
+          b.className = 'mkt-scope-btn px-3 py-1.5 rounded-lg ' + (b === btn ? 'bg-slate-900 text-white' : 'text-slate-600');
+        });
+        renderMarketShareChart();
+      }));
+
+      document.querySelectorAll('input[name="adv-app"], input[name="adv-prio"], #adv-cold, #adv-fire').forEach(el => {
+        el.addEventListener('change', updateAdvisor);
+      });
+
+      const openSearch = () => {
+        document.getElementById('search-modal').classList.remove('hidden');
+        const inp = document.getElementById('global-search-input');
+        inp.value = ''; renderGlobalSearch(''); inp.focus();
+      };
+      document.getElementById('open-search-btn').addEventListener('click', openSearch);
+      document.getElementById('open-search-mobile').addEventListener('click', openSearch);
+      document.getElementById('close-search-btn').addEventListener('click', () => document.getElementById('search-modal').classList.add('hidden'));
+      document.getElementById('global-search-input').addEventListener('input', (e) => renderGlobalSearch(e.target.value));
+      document.getElementById('search-modal').addEventListener('click', (e) => { if (e.target.id === 'search-modal') e.target.classList.add('hidden'); });
+
+      const openBookmarks = () => { renderBookmarksList(); document.getElementById('bookmarks-modal').classList.remove('hidden'); };
+      document.getElementById('open-bookmarks-btn').addEventListener('click', openBookmarks);
+      document.getElementById('open-bookmarks-mobile').addEventListener('click', openBookmarks);
+      document.getElementById('close-bookmarks-btn').addEventListener('click', () => document.getElementById('bookmarks-modal').classList.add('hidden'));
+      document.getElementById('bookmarks-modal').addEventListener('click', (e) => { if (e.target.id === 'bookmarks-modal') e.target.classList.add('hidden'); });
+      document.getElementById('copy-bookmarks-btn').addEventListener('click', () => {
+        if (!bookmarks.length) { showToast('복사할 스크랩이 없습니다.'); return; }
+        copyTextSafe('[차세대 배터리 동향 및 전망 스크랩]\n' + bookmarks.map((b, i) => `${i + 1}. [${b.tag}] ${b.title}\n   - ${b.summary}`).join('\n'));
+      });
+      document.getElementById('clear-bookmarks-btn').addEventListener('click', () => {
+        bookmarks = []; saveBookmarks(); renderBookmarksList(); renderInsights(); showToast('스크랩함을 비웠습니다.');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault(); openSearch();
+        } else if (e.key === 'Escape') {
+          document.getElementById('search-modal').classList.add('hidden');
+          document.getElementById('bookmarks-modal').classList.add('hidden');
+        }
+      });
+
+      runCountUps();
+      updateBookmarkBadges();
+      renderInsights();
+      renderEvGrowthChart();
+      renderMckinseyChart();
+      renderBatCompareTray();
+      renderBatteries();
+      updateAdvisor();
+    });
+  </script>
+</body>
+</html>
